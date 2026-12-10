@@ -47,12 +47,12 @@ shopt -s checkwinsize
 
 #if [ -n "$force_color_prompt" ]; then
 #    if [ -x /usr/bin/tput ] && tput setaf 1 >&/dev/null; then
-	# We have color support; assume it's compliant with Ecma-48
-	# (ISO/IEC-6429). (Lack of such support is extremely rare, and such
-	# a case would tend to support setf rather than setaf.)
-#	color_prompt=yes
+        # We have color support; assume it's compliant with Ecma-48
+        # (ISO/IEC-6429). (Lack of such support is extremely rare, and such
+        # a case would tend to support setf rather than setaf.)
+#       color_prompt=yes
 #    else
-#	color_prompt=
+#       color_prompt=
 #    fi
 #fi
 
@@ -181,7 +181,24 @@ else
 fi
 
 # set (or append) default flags for C and C++ compilation
-export CFLAGS="-Wall -Wextra -Werror -Wpedantic $CFLAGS"
+export CFLAGS="\
+-Wall \
+-Wextra \
+-Wpedantic \
+-Warray-bounds \
+-Wconversion \
+-Wsign-conversion \
+-Wformat=2 \
+-Wshadow \
+-Wnull-dereference \
+-Wdouble-promotion \
+-Wundef \
+-Wwrite-strings \
+-Wpointer-arith \
+-Wcast-align \
+-Wvla \
+$CFLAGS"
+
 export CXXFLAGS="$CFLAGS $CXXFLAGS"
 
 # splash screen
