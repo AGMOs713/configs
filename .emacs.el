@@ -37,6 +37,8 @@
 
 (require 'odin-mode)
 
+(require 'jai-mode)
+
 (setq split-height-threshold 0
       split-width-threshold nil)
 
