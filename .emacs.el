@@ -12,6 +12,8 @@
 (line-number-mode 1)
 (column-number-mode 1)
 (size-indication-mode 1)
+(setq-default indent-tabs-mode nil)
+(setq-default tabs-width 4)
 
 (require 'package)
 (add-to-list 'package-archives
