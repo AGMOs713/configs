@@ -93,3 +93,4 @@ working-directory = inherit
 gtk-titlebar = false
 window-theme = system
 gtk-wide-tabs = false
+keybind = ctrl+,=unbind
