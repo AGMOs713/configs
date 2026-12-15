@@ -12,6 +12,8 @@
 (line-number-mode 1)
 (column-number-mode 1)
 (size-indication-mode 1)
+(setq split-height-threshold 0)
+(setq split-width-threshold nil)
 (setq-default indent-tabs-mode nil)
 (setq-default tabs-width 4)
 
@@ -44,9 +46,6 @@
 (require 'odin-mode)
 
 (require 'jai-mode)
-
-(setq split-height-threshold 0
-      split-width-threshold nil)
 
 ;; custom functions (
 ;; agm-duplicate-line (
