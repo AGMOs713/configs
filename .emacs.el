@@ -15,7 +15,7 @@
 (setq split-height-threshold 0)
 (setq split-width-threshold nil)
 (setq-default indent-tabs-mode nil)
-(setq-default tabs-width 4)
+(setq-default tab-width 4)
 
 (setq select-enable-clipboard t)
 (setq select-enable-primary nil)
