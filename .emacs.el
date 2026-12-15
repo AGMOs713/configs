@@ -47,6 +47,36 @@
 
 (require 'jai-mode)
 
+(add-to-list 'load-path "~/.emacs.local/multiple-cursors/")
+
+(require 'multiple-cursors)
+
+(global-set-key (kbd "C-M-<up>")   'mc/mark-previous-lines)
+(global-set-key (kbd "C-M-<down>") 'mc/mark-next-lines)
+(global-set-key (kbd "M-<mouse-1>") 'mc/add-cursor-on-click)
+(global-set-key (kbd "C-S-l") 'mc/mark-all-like-this)
+
+(defun mc/vscode-ctrl-d ()
+  "Select word/symbol under cursor on first press, then mark next like this."
+  (interactive)
+  (if (use-region-p)
+      (mc/mark-next-like-this 1)
+    (let ((bounds (bounds-of-thing-at-point 'symbol)))
+      (when bounds
+        (goto-char (car bounds))
+        (set-mark (cdr bounds))
+        (activate-mark)))))
+
+(global-set-key (kbd "C-d") 'mc/vscode-ctrl-d)
+
+(define-key mc/keymap (kbd "<escape>") 'mc/keyboard-quit)
+
+;; only add cursors relative to the canonical cursor
+(setq mc/cmds-to-run-once
+      '(mc/mark-next-lines
+        mc/mark-previous-lines
+        mc/vscode-ctrl-d))
+
 ;; custom functions (
 ;; agm-duplicate-line (
 
