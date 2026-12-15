@@ -15,6 +15,10 @@
 (setq-default indent-tabs-mode nil)
 (setq-default tabs-width 4)
 
+(setq select-enable-clipboard t)
+(setq select-enable-primary nil)
+(setq select-active-regions nil)
+
 (require 'package)
 (add-to-list 'package-archives
 	     '("melpa" . "https://melpa.org/packages/") t)
