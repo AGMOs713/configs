@@ -12,6 +12,7 @@
 (line-number-mode 1)
 (column-number-mode 1)
 (size-indication-mode 1)
+(electric-pair-mode 1)
 (setq split-height-threshold 0)
 (setq split-width-threshold nil)
 (setq-default indent-tabs-mode nil)
